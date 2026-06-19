@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tiwapanip.github.io/zhs-ayx-com-2/sitemap.xml

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简明访问指南 · ayx</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fdf0e6 0%, #fce5d3 50%, #f7d9c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            line-height: 1.7;
+            color: #2e241e;
+        }
+
+        .page-wrapper {
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 12px 30px rgba(160, 100, 60, 0.12), 0 4px 10px rgba(0, 0, 0, 0.02);
+            padding: 2.8rem 2.5rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .card:last-of-type {
+            margin-bottom: 1.5rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3.2rem 2.5rem 2.6rem;
+            background: linear-gradient(135deg, #fffbf7, #ffffff);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 520;
+            letter-spacing: -0.02em;
+            color: #3b2c22;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .subhead {
+            font-size: 1.2rem;
+            color: #6f5546;
+            max-width: 550px;
+            margin: 0.3rem auto 1.8rem;
+            font-weight: 380;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #ecd9cc;
+            color: #442f24;
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 460;
+            letter-spacing: 0.2px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 470;
+            color: #3b2b22;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #cdb09e;
+            padding-left: 1rem;
+        }
+
+        .two-col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 1.2rem 0 0.6rem;
+        }
+
+        .col-item {
+            flex: 1 1 200px;
+            background: #faf3ed;
+            border-radius: 28px;
+            padding: 1.4rem 1.4rem 1.6rem;
+            transition: background 0.15s;
+        }
+
+        .col-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #3d2c22;
+        }
+
+        .col-item p {
+            font-size: 0.95rem;
+            color: #4f3c30;
+        }
+
+        .highlight-link {
+            font-weight: 500;
+            color: #8b5e44;
+            text-decoration: none;
+            border-bottom: 2px solid #dcc3b3;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .highlight-link:hover {
+            color: #4d3224;
+            border-bottom-color: #8b5e44;
+        }
+
+        .faq-grid {
+            margin-top: 0.8rem;
+        }
+
+        .faq-item {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid #ece0d6;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 490;
+            color: #3d2b20;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-a {
+            color: #5b4537;
+            font-size: 0.96rem;
+        }
+
+        .footnote {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b5546;
+            padding: 0.8rem 0 0.2rem;
+            border-top: 1px solid #e6d5c8;
+            margin-top: 0.8rem;
+        }
+
+        .footnote a {
+            color: #7f5d48;
+            text-decoration: none;
+            border-bottom: 1px solid #dac3b4;
+        }
+
+        .footnote a:hover {
+            color: #3d2a1f;
+        }
+
+        .reminder-box {
+            background: #fff4ec;
+            border-radius: 30px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.4rem 0 0.6rem;
+            font-size: 0.95rem;
+            color: #4e392d;
+            border: 1px solid #ead9cc;
+        }
+
+        .reminder-box strong {
+            font-weight: 520;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+            .card {
+                padding: 1.8rem 1.3rem;
+                border-radius: 28px;
+            }
+            .hero {
+                padding: 2rem 1.2rem 1.8rem;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .two-col {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .col-item {
+                padding: 1rem 1.2rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* 极小屏微调 */
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .card {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <!-- hero 区 -->
+        <div class="card hero">
+            <h1>ayx · 简明访问指南</h1>
+            <div class="subhead">一份安静的指引，献给需要快速进入状态的你。</div>
+            <div class="tagline">从了解开始，让每一步都清晰</div>
+        </div>
+
+        <!-- 优势区：卡片网格 -->
+        <div class="card">
+            <div class="section-title">三个值得留意的理由</div>
+            <div class="two-col">
+                <div class="col-item">
+                    <h3>直接 · 不绕弯</h3>
+                    <p>页面结构利落，没有冗余的跳转链路。你只需要找到那个熟悉的标识——<a href="https://zhs-ayx.com" class="highlight-link">ayx</a>。</p>
+                </div>
+                <div class="col-item">
+                    <h3>信息优先</h3>
+                    <p>排版克制，内容层次分明。不管是首次接触还是日常使用，都能快速定位到关键功能。</p>
+                </div>
+                <div class="col-item">
+                    <h3>体验稳定</h3>
+                    <p>适配多数设备与网络环境，减少加载焦虑。专注你需要做的事，而不是等待。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 说明区 + 访问提醒 -->
+        <div class="card">
+            <div class="section-title">一点说明与提醒</div>
+            <p style="margin-bottom: 0.8rem;">这个站点并非什么庞大平台，更像是一个功能明确的入口。很多人第一次接触时，会觉得它过于简单——但简单自有简单的道理。当你需要用最低的心智负担完成一件事，简洁本身就是一种设计。</p>
+            <p style="margin-bottom: 0.8rem;">如果你正在寻找一个特定的服务或内容，不妨直接定位到 <a href="https://zhs-ayx.com" class="highlight-link">ayx</a> 这个链接，它通常会把你带到最核心的页面。不过也要留意，网络环境和个人设备差异可能影响加载，建议保持浏览器版本更新。</p>
+
+            <div class="reminder-box">
+                <strong>💡 访问提醒：</strong> 如果页面加载稍慢，不要反复刷新。稍等片刻，或者检查一下网络连接。多数时候，这只是网络波动，和站点本身无关。
+            </div>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="card">
+            <div class="section-title">常见疑问 · 摘要</div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-q">Q：这个网站主要用来做什么？</div>
+                    <div class="faq-a">它提供了一个集中的访问入口，围绕特定功能或内容组织页面。你可以把它理解为一个轻量级导航或工具界面。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Q：为什么我有时打不开？</div>
+                    <div class="faq-a">通常与本地网络或 DNS 有关。可以尝试更换网络环境，或者使用其他设备测试。站点本身稳定性良好。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Q：需要注册或登录才能用吗？</div>
+                    <div class="faq-a">视具体功能而定。部分内容可直接浏览，某些交互可能需要简单的身份确认。以实际页面提示为准。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Q：移动端体验如何？</div>
+                    <div class="faq-a">页面采用响应式设计，在手机和平板上均可正常浏览。个别交互按钮可能因屏幕尺寸调整位置，但核心操作不受影响。</div>
+                </div>
+            </div>
+            <p style="margin-top: 1.2rem; font-size: 0.95rem; color: #5e4739;">更多细节，建议你直接访问站点自己看一看。每个问题在具体页面里都会有更直观的答案。</p>
+        </div>
+
+        <!-- 底部链接区 -->
+        <div class="card" style="padding: 1.5rem 2rem; text-align: center;">
+            <p style="font-size: 0.95rem; margin-bottom: 0.2rem;">如果你已经准备好，可以从这里开始：</p>
+            <p style="margin: 0.6rem 0 0.2rem;">
+                <a href="https://zhs-ayx.com" class="highlight-link" style="font-size: 1.2rem; border-bottom-width: 3px;">ayx</a>
+            </p>
+            <div class="footnote">
+                <span>保持耐心，保持好奇。</span> <span style="display: inline-block; margin-left: 0.6rem;">© 2025 · 一个安静的入口</span>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
